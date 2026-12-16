@@ -1,8 +1,8 @@
 # Bibi Séjours — Documentation de réservation
 
-Auteur : Brice LABEJOF.
+Auteur : MLA (lala527).
 
-Objectif et limites : à compléter à partir du sujet.
+**Objectif et limites :** Ce dépôt documente le fonctionnement métier et technique du parcours de réservation du site fictif **Bibi Séjours** (règles R01 à R10) à l'aide de diagrammes Mermaid versionnés. Le modèle couvre uniquement les cas synchrones nominaux et d'erreur du tronc commun : le calcul tarifaire, les comptes utilisateurs, le paiement réel, les réponses tardives et la concurrence en base de données sont hors périmètre.
 
 ## Navigation
 
@@ -14,10 +14,9 @@ Objectif et limites : à compléter à partir du sujet.
 
 ## Environnement de rendu
 
-Outil et version si accessible : à compléter.
-
-Plateforme cible et date de vérification : à compléter après vérification réelle.
+- **Outil :** Visual Studio Code (aperçu Markdown intégré `Ctrl+Shift+V`).
+- **Plateforme cible et date de vérification :** GitHub (`lala527/TP-Mermaid-planning`), vérifié le 16/12/2026.
 
 ## État du travail
 
-Les diagrammes sont à construire. Les scénarios seront des spécifications de tests, non des résultats de tests exécutés.
+Les quatre diagrammes principaux, les corrections de débogage, les scénarios de test, la matrice de traçabilité R01–R10 et l'auto-revue sont complétés. Les scénarios décrits sont des spécifications de tests, non des résultats de tests exécutés.

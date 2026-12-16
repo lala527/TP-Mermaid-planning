@@ -50,10 +50,10 @@ sequenceDiagram
 
 ## Responsabilités et justification
 
-Le **Client** saisit son choix et reçoit le retour utilisateur ; le **Navigateur** transmet la demande et affiche l'écran correspondant sans accéder directement au stockage ni au prestataire de paiement ; l'**API** orchestre la validation des dates, l'appel à la création conditionnelle et la suite selon le résultat du paiement ; le **Stockage** assure la persistance et exécute l'opération atomique `creerSiDisponible` ainsi que les mises à jour d'état et de disponibilité (c'est un service de persistance abstrait ici, sans requête SQL) ; **Paiement** traite la tentative de paiement et renvoie l'acceptation ou le refus. Contrairement au flowchart de l'exercice 1 (centré sur l'enchaînement des décisions et étapes du parcours), le diagramme de séquence met en évidence l'ordre chronologique des messages et la répartition des responsabilités entre acteurs et services[cite: 3, 6].
+Le **Client** saisit son choix et reçoit le retour utilisateur ; le **Navigateur** transmet la demande et affiche l'écran correspondant sans accéder directement au stockage ni au prestataire de paiement ; l'**API** orchestre la validation des dates, l'appel à la création conditionnelle et la suite selon le résultat du paiement ; le **Stockage** assure la persistance et exécute l'opération atomique `creerSiDisponible` ainsi que les mises à jour d'état et de disponibilité (c'est un service de persistance abstrait ici, sans requête SQL) ; **Paiement** traite la tentative de paiement et renvoie l'acceptation ou le refus. Contrairement au flowchart de l'exercice 1 (centré sur l'enchaînement des décisions et étapes du parcours), le diagramme de séquence met en évidence l'ordre chronologique des messages et la répartition des responsabilités entre acteurs et services.
 
 ## Vérification
 
-- **Règles couvertes :** R01 à R05 et R10[cite: 3].
-- **Messages relus :** aucun accès direct du navigateur au stockage ou au paiement ; aucun appel au paiement si les dates sont invalides ou le logement indisponible ; chaque `alt` est fermé par `end` ; la persistance précède la réponse au client[cite: 3, 6].
-- **Environnement de rendu :** Aperçu Markdown intégré de VS Code (`Ctrl+Shift+V`)[cite: 3].
+- **Règles couvertes :** R01 à R05 et R10.
+- **Messages relus :** aucun accès direct du navigateur au stockage ou au paiement ; aucun appel au paiement si les dates sont invalides ou le logement indisponible ; chaque `alt` est fermé par `end` ; la persistance précède la réponse au client.
+- **Environnement de rendu :** Aperçu Markdown intégré de VS Code (`Ctrl+Shift+V`).

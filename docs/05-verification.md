@@ -1,4 +1,3 @@
-## Diagnostics et corrections
 # Vérifications, cohérence et revue
 
 ## Questions de découverte
@@ -37,23 +36,25 @@ flowchart TD
 
 - **Code initial :**
   ```mermaid
-stateDiagram-v2
-    [*] --> EN_ATTENTE
-    EN_ATTENTE --> CONFIRMEE: paiement accepte
-    EN_ATTENTE --> REFUSEE: paiement refuse (dates liberees)
-    CONFIRMEE --> TERMINEE: fin du sejour
-    REFUSEE --> [*]
-    TERMINEE --> [*]
+  stateDiagram-v2
+      [*] --> EN_ATTENTE
+      EN_ATTENTE --> CONFIRMEE: paiement refuse
+      CONFIRMEE --> TERMINEE: fin du sejour
+      TERMINEE --> [*]
   ```
 - **Diagnostic :** un paiement refusé fait passer une réservation `EN_ATTENTE` vers `CONFIRMEE`, ce qui contredit R04 (confirmation uniquement sur paiement accepté) et R05 (refus -> `REFUSEE` et libération des dates).
 - **Correction :**
   ```mermaid
   stateDiagram-v2
       [*] --> EN_ATTENTE
+      EN_ATTENTE --> CONFIRMEE: paiement accepte
       EN_ATTENTE --> REFUSEE: paiement refuse (dates liberees)
+      CONFIRMEE --> TERMINEE: fin du sejour
       REFUSEE --> [*]
+      TERMINEE --> [*]
   ```
-- **Justification :** cet extrait corrigé distingue l'acceptation du refus et ne prétend pas couvrir tout le cycle de vie ; pour l'ensemble des six états et transitions, voir le diagramme complet dans `docs/03-etats.md`.
+- **Justification :** la confirmation n'est possible que sur paiement accepté et le refus mène à `REFUSEE` avec libération des dates. Ce fragment ne couvre pas tout le cycle de vie (abandon, expiration) ; voir le diagramme complet dans `docs/03-etats.md`.
+
 
 ### Extrait C — Multiplicité incorrecte
 
@@ -116,3 +117,5 @@ stateDiagram-v2
 
 - Sujet du TP (`TP_Mermaid_Sujet.md`) et documentation officielle Mermaid.
 - Assistance IA (Gemini) utilisée pour structurer les étapes Git, vérifier la conformité des diagrammes aux règles R01–R10 et formuler les justifications ; chaque diagramme et tableau a été relu et validé dans VS Code.
+- Assistance IA (Claude) utilisée pour relire le dépôt et proposer des corrections et des scénarios de test.
+- Corrections apportées par moi : restauration des questions de découverte, précision de `creerSiDisponible` dans le parcours, ajout des scénarios T10 à T12, correction des limites du README, correction de l'extrait B.

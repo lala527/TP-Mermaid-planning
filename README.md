@@ -2,7 +2,9 @@
 
 Auteur : MLA (lala527).
 
-**Objectif et limites :** Ce dépôt documente le fonctionnement métier et technique du parcours de réservation du site fictif **Bibi Séjours** (règles R01 à R10) à l'aide de diagrammes Mermaid versionnés.Le modèle couvre le parcours interactif (succès et erreurs) ainsi que, dans les vues d'états et de classes, l'abandon, l'expiration et la fin de séjour : le calcul tarifaire, les comptes utilisateurs, le paiement réel, les réponses tardives et la concurrence en base de données sont hors périmètre.
+**Objectif et limites :** Ce dépôt documente le fonctionnement métier et technique du parcours de réservation du site fictif **Bibi Séjours** (règles R01 à R10) à l'aide de diagrammes Mermaid versionnés.
+
+Le modèle couvre le parcours interactif (succès et erreurs) ainsi que, dans les vues d'états et de classes, l'abandon, l'expiration et la fin de séjour : le calcul tarifaire, les comptes utilisateurs, le paiement réel, les réponses tardives et la concurrence en base de données sont hors périmètre.
 
 ## Navigation
 

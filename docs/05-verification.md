@@ -14,6 +14,7 @@ flowchart TD
 2. **Source et capture :** conserver la source textuelle permet de versionner le diagramme avec Git, de lire les modifications dans un `git diff`, de corriger le schéma sans tout redessiner et d'éviter la perte de netteté d'une image.
 3. **Erreur syntaxique et erreur métier :** une erreur syntaxique empêche Mermaid d'analyser ou d'afficher le schéma (ex. oublier l'accolade fermante `}` sur `B{"Dates valides ?"}`). Une erreur métier produit un schéma techniquement valide mais faux par rapport aux règles (ex. passer une réservation à `CONFIRMEE` après un paiement refusé).
 
+## Diagnostics et corrections
 ### Extrait A — Erreur de syntaxe
 
 - **Code initial :**

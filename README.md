@@ -17,7 +17,7 @@ Le modèle couvre le parcours interactif (succès et erreurs) ainsi que, dans le
 ## Environnement de rendu
 
 - **Outil :** Visual Studio Code (aperçu Markdown intégré `Ctrl+Shift+V`).
-- **Plateforme cible et date de vérification :** GitHub (`lala527/TP-Mermaid-planning`), vérifié le 16/12/2026.
+- **Plateforme cible et date de vérification :** GitHub (`lala527/TP-Mermaid-planning`), vérifié le 18/12/2026.
 
 ## État du travail
 

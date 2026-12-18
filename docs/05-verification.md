@@ -1,4 +1,19 @@
 ## Diagnostics et corrections
+# Vérifications, cohérence et revue
+
+## Questions de découverte
+
+```mermaid
+flowchart TD
+    A["Verifier la demande"] --> B{"Demande complete ?"}
+    B -->|Oui| E["Verifier disponibilite"]
+    E --> C["Examiner la demande"]
+    B -->|Non| D["Demander des precisions"]
+```
+
+1. **Identifiant et libellé :** l'identifiant (`A`, `B`) sert à référencer le nœud dans les liaisons (`-->`) et reste stable si l'on modifie le texte ; le libellé (`"Lire la demande"`) est uniquement le texte affiché dans le diagramme.
+2. **Source et capture :** conserver la source textuelle permet de versionner le diagramme avec Git, de lire les modifications dans un `git diff`, de corriger le schéma sans tout redessiner et d'éviter la perte de netteté d'une image.
+3. **Erreur syntaxique et erreur métier :** une erreur syntaxique empêche Mermaid d'analyser ou d'afficher le schéma (ex. oublier l'accolade fermante `}` sur `B{"Dates valides ?"}`). Une erreur métier produit un schéma techniquement valide mais faux par rapport aux règles (ex. passer une réservation à `CONFIRMEE` après un paiement refusé).
 
 ### Extrait A — Erreur de syntaxe
 

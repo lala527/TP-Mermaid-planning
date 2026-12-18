@@ -37,11 +37,13 @@ flowchart TD
 
 - **Code initial :**
   ```mermaid
-  stateDiagram-v2
-      [*] --> EN_ATTENTE
-      EN_ATTENTE --> CONFIRMEE: paiement refuse
-      CONFIRMEE --> TERMINEE: fin du sejour
-      TERMINEE --> [*]
+stateDiagram-v2
+    [*] --> EN_ATTENTE
+    EN_ATTENTE --> CONFIRMEE: paiement accepte
+    EN_ATTENTE --> REFUSEE: paiement refuse (dates liberees)
+    CONFIRMEE --> TERMINEE: fin du sejour
+    REFUSEE --> [*]
+    TERMINEE --> [*]
   ```
 - **Diagnostic :** un paiement refusé fait passer une réservation `EN_ATTENTE` vers `CONFIRMEE`, ce qui contredit R04 (confirmation uniquement sur paiement accepté) et R05 (refus -> `REFUSEE` et libération des dates).
 - **Correction :**
@@ -51,7 +53,7 @@ flowchart TD
       EN_ATTENTE --> REFUSEE: paiement refuse (dates liberees)
       REFUSEE --> [*]
   ```
-- **Justification :** cet extrait corrigé traite uniquement le cas du refus de paiement et ne prétend pas couvrir tout le cycle de vie ; pour l'ensemble des six états et transitions, voir le diagramme complet dans `docs/03-etats.md`.
+- **Justification :** cet extrait corrigé distingue l'acceptation du refus et ne prétend pas couvrir tout le cycle de vie ; pour l'ensemble des six états et transitions, voir le diagramme complet dans `docs/03-etats.md`.
 
 ### Extrait C — Multiplicité incorrecte
 
@@ -83,6 +85,9 @@ flowchart TD
 | T07 | R07 | Réservation `EN_ATTENTE` sans issue ; délai simulé de 15 minutes écoulé | Statut mis à `EXPIREE` ; dates libérées | États / Classes |
 | T08 | R08 | Réservation `CONFIRMEE` ; événement de fin de séjour | Statut mis à `TERMINEE` ; aucune transition sortante autorisée | États / Classes |
 | T09 | R04, R05, R08 | Réservation à l'état `REFUSEE` ; tentative de transition vers `CONFIRMEE` | Transition rejetée ; la réservation reste `REFUSEE` sans passer à `CONFIRMEE` | Parcours / États / Classes |
+| T10 | R04, R09 | Réservation ayant déjà une tentative de paiement ; demande d'une seconde tentative | Seconde tentative rejetée ; une seule reste associée à la réservation | Classes |
+| T11 | R09 | Un client réserve deux fois le même logement à des dates différentes, sans chevauchement | Deux réservations distinctes, chacune liée à un seul client et un seul logement | Classes |
+| T12 | R10 | Demande de réservation valide avec paiement | Le navigateur n'échange qu'avec l'API ; seule l'API appelle le stockage et le prestataire | Séquence |
 
 ## Traçabilité
 
@@ -91,13 +96,13 @@ flowchart TD
 | R01 | `01-parcours.md` (validation dates + boucle correction), `02-sequence.md` (contrôle API avant stockage) | T01 |
 | R02 | `01-parcours.md` (branche indisponible sans paiement), `02-sequence.md` (`creerSiDisponible` -> indisponible) | T02 |
 | R03 | `01-parcours.md`, `02-sequence.md`, `03-etats.md` (état initial `EN_ATTENTE`), `04-classes.md` (`Reservation`) | T03 |
-| R04 | `01-parcours.md`, `02-sequence.md` (persistance `CONFIRMEE`), `03-etats.md`, `04-classes.md` (`confirmer()`, `0..1` paiement) | T04, T09 |
+| R04 | `01-parcours.md`, `02-sequence.md` (persistance `CONFIRMEE`), `03-etats.md`, `04-classes.md` (`confirmer()`, `0..1` paiement) | T04, T09, T10 |
 | R05 | `01-parcours.md`, `02-sequence.md` (persistance `REFUSEE` + libération), `03-etats.md`, `04-classes.md` (`refuser()`) | T05, T09 |
 | R06 | `03-etats.md` (`EN_ATTENTE` -> `ANNULEE` + libération dates), `04-classes.md` (`annuler()`). Hors périmètre de `01` et `02` | T06 |
 | R07 | `03-etats.md` (`EN_ATTENTE` -> `EXPIREE` après 15 min + libération), `04-classes.md` (`expirer()`). Hors périmètre de `01` et `02` | T07 |
 | R08 | `03-etats.md` (`CONFIRMEE` -> `TERMINEE`, états finaux sans sortie), `04-classes.md` (`terminer()`) | T08, T09 |
-| R09 | `04-classes.md` (associations et multiplicités `Client`, `Logement`, `Reservation`, `Paiement`) | T03, T04 |
-| R10 | `02-sequence.md` (orchestration par `API`, aucun accès direct `Navigateur` vers `Stockage` ou `Paiement`) | T01 à T05 |
+| R09 | `04-classes.md` (associations et multiplicités `Client`, `Logement`, `Reservation`, `Paiement`) | T10, T11 |
+| R10 | `02-sequence.md` (orchestration par `API`, aucun accès direct `Navigateur` vers `Stockage` ou `Paiement`) | T12 |
 
 ## Revue
 

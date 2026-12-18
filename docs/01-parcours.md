@@ -12,9 +12,9 @@ flowchart TD
     A["Choisir logement et dates"] --> B{"Depart strictement apres arrivee ?"}
     B -->|Non| C["Afficher erreur et demander correction"]
     C --> A
-    B -->|Oui| D{"Logement disponible sur ces dates ?"}
+    B -->|Oui| D{"creerSiDisponible : logement disponible ?"}
     D -->|Non| E["Refuser la demande (aucune reservation creee)"]
-    D -->|Oui| F["Creer reservation EN_ATTENTE et bloquer provisoirement les dates"]
+    D -->|Oui| F["Meme operation : creer reservation EN_ATTENTE et bloquer les dates"]
     F --> G["Effectuer la tentative de paiement"]
     G --> H{"Paiement accepte ?"}
     H -->|Oui| I["Passer la reservation a CONFIRMEE et afficher la confirmation"]

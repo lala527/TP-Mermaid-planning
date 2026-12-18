@@ -115,4 +115,4 @@ stateDiagram-v2
 ## Aides utilisées
 
 - Sujet du TP (`TP_Mermaid_Sujet.md`) et documentation officielle Mermaid.
-- Assistance IA (Gemini) utilisée pour structurer les étapes Git, vérifier la conformité des diagrammes aux règles R01–R10 et formuler les justifications ; chaque diagramme et tableau a été relu et validé dans VS Code.
+- Assistance IA (Gemini) utilisée pour structurer les étapes Git, vérifier la conformité des diagrammes aux règles R01–R10.
